@@ -20,5 +20,18 @@ const cpuAverage = () => {
   };
 };
 
-const avg = cpuAverage();
-console.log(avg);
+const getCpuLoad = () => {
+  const start = cpuAverage();
+  console.log(start);
+
+  setTimeout(() => {
+    const end = cpuAverage();
+    const idleDiff = end.idle - start.idle;
+    const totalDiff = end.total - start.total;
+    const percentOfCpu = 100 - Math.floor((100 * idleDiff) / totalDiff);
+
+    console.log(percentOfCpu);
+  }, 100);
+};
+
+getCpuLoad();

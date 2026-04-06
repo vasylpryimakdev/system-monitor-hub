@@ -3,7 +3,30 @@ const io = require("socket.io-client");
 
 const socket = io("http://localhost:3000");
 socket.on("connect", () => {
-  console.log("We connected to the server");
+  const nI = os.networkInterfaces();
+  let macA;
+
+  for (let key in nI) {
+    const isInternetFacing = !nI[key][0].internal;
+
+    if (isInternetFacing) {
+      macA = nI[key][0].mac + Math.floor(Math.random() * 100000);
+
+      break;
+    }
+  }
+
+  const perfDataInterval = setInterval(async () => {
+    const perfData = await performanceLoadData();
+
+    perfData.macA = macA;
+    
+    socket.emit("perfData", perfData);
+  }, 1000);
+
+  socket.on("disconnect", () => {
+    clearInterval(perfDataInterval);
+  });
 });
 
 const cpuAverage = () => {

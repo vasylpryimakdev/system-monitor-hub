@@ -1,13 +1,15 @@
 import { useEffect } from 'react';
-import socket from '../socketConnection';
+// import socket from '../socketConnection';
+import socket from './mySocket';
 
 const SecondTest = ()=> {
 
-    useEffect(()=>{
-        socket.emit('secondTest',"DataDataData");
-    })
+    // useEffect(()=>{
+    //     socket.emit('secondTest',"DataDataData");
+    // })
 
     const emitWelcome = ()=>{
+        //we know we are connected, because this is called AFTER connect
         socket.emit('welcomeButton',"Welcome Button was pressed")
     }
 

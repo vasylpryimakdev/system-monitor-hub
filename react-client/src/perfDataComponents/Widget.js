@@ -1,53 +1,52 @@
 import { useEffect, useState } from "react";
-import Cpu from "./Cpu";
-import Mem from "./Mem";
-import Info from "./Info";
-import "./Widget.css";
+import Cpu from "./Cpu"
+import Mem from "./Mem"
+import Info from "./Info"
+import './Widget.css';
 import socket from "../utilities/socketConnection";
 
-const Widget = ({ data }) => {
-  const [isAlive, setIsAlive] = useState(true);
+const Widget = ({data})=>{
 
-  const {
-    freeMem,
-    totalMem,
-    usedMem,
-    memUseage,
-    osType,
-    upTime,
-    cpuType,
-    numCores,
-    cpuSpeed,
-    cpuLoad,
-    macA,
-  } = data;
+    const [ isAlive, setIsAlive ] = useState(true);
 
-  const cpuData = { cpuLoad };
-  const memData = { freeMem, totalMem, usedMem, memUseage };
-  const infoData = { macA, osType, upTime, cpuType, cpuSpeed, numCores };
+    const {freeMem,
+        totalMem,
+        usedMem,
+        memUseage,
+        osType,
+        upTime,
+        cpuType,
+        numCores,
+        cpuSpeed,
+        cpuLoad,
+        macA } = data;
 
-  const notAliveDiv = !isAlive ? (
-    <div className="not-active">Offline</div>
-  ) : (
-    <></>
-  );
+    const cpuData = { cpuLoad }
+    const memData = { freeMem, totalMem, usedMem, memUseage}
+    const infoData = { macA, osType, upTime, cpuType, cpuSpeed, numCores}
 
-  useEffect(() => {
-    socket.on("connectedOrNot", ({ isAlive, machineMacA }) => {
-      if (machineMacA === macA) {
-        setIsAlive(isAlive);
-      }
-    });
-  }, [macA, setIsAlive]);
+    const notAliveDiv = !isAlive ? <div className="not-active">Offline</div> : <></>;
 
-  return (
-    <div className="widget row justify-content-evenly">
-      {notAliveDiv}
-      <Cpu data={cpuData} />
-      <Mem data={memData} />
-      <Info data={infoData} />
-    </div>
-  );
-};
+    useEffect(()=>{
+        socket.on('connectedOrNot',({isAlive, machineMacA})=>{
+            //connectedOrNot does NOT mean THIS client has disconnected (or reconnected)
+            //it is for one of the nodeClients that is ticking
+            //we need a new event for that, because that nodeClient has stopped ticking
+            if(machineMacA === macA){
+                setIsAlive(isAlive) //true or false, update isAlive
+            }
+        })
+    },[])
 
-export default Widget;
+    return(
+        <div className="widget row justify-content-evenly">
+            {notAliveDiv}
+            <Cpu data={cpuData} />
+            <Mem data={memData} />
+            <Info data={infoData} />
+        </div>
+    )
+
+}
+
+export default Widget

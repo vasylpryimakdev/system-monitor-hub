@@ -1,7 +1,12 @@
 const os = require("os");
 const io = require("socket.io-client");
+const options = {
+  auth: {
+    token: "239rfaiskdfvq243EGa4q3wefsdad",
+  },
+};
 
-const socket = io("http://localhost:3000");
+const socket = io("http://localhost:3000", options);
 socket.on("connect", () => {
   const nI = os.networkInterfaces();
   let macA;
@@ -20,7 +25,7 @@ socket.on("connect", () => {
     const perfData = await performanceLoadData();
 
     perfData.macA = macA;
-    
+
     socket.emit("perfData", perfData);
   }, 1000);
 

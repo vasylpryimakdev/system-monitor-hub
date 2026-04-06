@@ -2,7 +2,7 @@ const os = require("os");
 const io = require("socket.io-client");
 const options = {
   auth: {
-    token: "239rfaiskdfvq243EGa4q3wefsdad",
+    token: "node token",
   },
 };
 

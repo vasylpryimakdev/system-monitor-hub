@@ -1,24 +1,22 @@
-import { useEffect } from 'react';
-// import socket from '../socketConnection';
-import socket from './mySocket';
+import socket from "../utilities/socketConnection";
 
-const SecondTest = ()=> {
+const SecondTest = () => {
+  // useEffect(()=>{
+  //     socket.emit('secondTest',"DataDataData");
+  // })
 
-    // useEffect(()=>{
-    //     socket.emit('secondTest',"DataDataData");
-    // })
+  const emitWelcome = () => {
+    //we know we are connected, because this is called AFTER connect
+    socket.emit("welcomeButton", "Welcome Button was pressed");
+  };
 
-    const emitWelcome = ()=>{
-        //we know we are connected, because this is called AFTER connect
-        socket.emit('welcomeButton',"Welcome Button was pressed")
-    }
+  const emitEvent = () => {
+    socket.connect("http://localhost:3000", emitWelcome, {
+      token: "react token",
+    });
+  };
 
-    const emitEvent = ()=>{
-        socket.connect('http://localhost:3000',emitWelcome,{token:'23jrtiheriufyqwidsf'})
-    }
+  return <button onClick={emitEvent}>Emit something</button>;
+};
 
-
-    return <button onClick={emitEvent}>Emit something</button>
-}
-
-export default SecondTest
+export default SecondTest;

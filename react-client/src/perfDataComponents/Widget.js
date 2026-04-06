@@ -29,11 +29,8 @@ const Widget = ({data})=>{
 
     useEffect(()=>{
         socket.on('connectedOrNot',({isAlive, machineMacA})=>{
-            //connectedOrNot does NOT mean THIS client has disconnected (or reconnected)
-            //it is for one of the nodeClients that is ticking
-            //we need a new event for that, because that nodeClient has stopped ticking
             if(machineMacA === macA){
-                setIsAlive(isAlive) //true or false, update isAlive
+                setIsAlive(isAlive)
             }
         })
     },[])

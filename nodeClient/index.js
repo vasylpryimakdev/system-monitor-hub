@@ -1,4 +1,10 @@
 const os = require("os");
+const io = require("socket.io-client");
+
+const socket = io("http://localhost:3000");
+socket.on("connect", () => {
+  console.log("We connected to the server");
+});
 
 const cpuAverage = () => {
   const cpus = os.cpus();
@@ -28,7 +34,8 @@ const getCpuLoad = () =>
       const end = cpuAverage();
       const idleDiff = end.idle - start.idle;
       const totalDiff = end.total - start.total;
-      const percentOfCpu = 100 - Math.floor((100 * idleDiff) / totalDiff); //%
+      const percentOfCpu = 100 - Math.floor((100 * idleDiff) / totalDiff);
+
       resolve(percentOfCpu);
     }, 100);
   });
@@ -46,6 +53,7 @@ const performanceLoadData = () =>
     const numCores = cpus.length;
     const cpuSpeed = cpus[0].speed;
     const cpuLoad = await getCpuLoad();
+
     resolve({
       freeMem,
       totalMem,
@@ -59,10 +67,3 @@ const performanceLoadData = () =>
       cpuLoad,
     });
   });
-
-const run = async () => {
-  const data = await performanceLoadData();
-  console.log(data);
-};
-
-run();
